@@ -16,6 +16,7 @@ L'infrastructure permet :
 ## 2. Topologie réseau
 
 L'architecture est composée de trois sites reliés en chaîne (A, B et C), avec une sortie Internet via un routeur ISP.
+[Topologie](topologie.png)
 
 ## 3. Plan d'adressage IP
 L'infrastructure réseau utilise le plan d'adressage IPv4 suivant :
