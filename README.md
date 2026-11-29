@@ -112,6 +112,4 @@ Tests de connectivité :
 - NAT et PAT Overload.
 - Diagnostic et dépannage réseau.
 
-## 7. Auteur
-
 Projet personnel réalisé dans le cadre de mon apprentissage en administration systèmes et réseaux.
