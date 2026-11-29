@@ -47,6 +47,4 @@ Des tests de connectivité sont réalisés avec la commande `ping`.
 - Savoir segmenter un réseau avec les VLAN.
 - Développer mes compétences en administration réseaux.
 
-## Auteur
-
 Projet personnel réalisé dans le cadre de mon apprentissage en administration systèmes et réseaux.
