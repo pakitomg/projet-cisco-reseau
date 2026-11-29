@@ -1,50 +1,95 @@
-# Projet Cisco – Administration et Configuration Réseau
+# Projet Cisco – Infrastructure réseau multi-sites
 
-## Présentation du projet
+## 1. Présentation du projet
 
-Ce projet consiste à concevoir, configurer et tester une infrastructure réseau à l'aide de Cisco Packet Tracer.
+Ce projet consiste à concevoir et configurer une infrastructure réseau composée de trois sites (A, B et C), interconnectés à l'aide de routeurs Cisco.
 
-L'objectif est de mettre en pratique mes compétences en administration réseaux et en configuration d'équipements Cisco.
+L'infrastructure permet :
+- La communication entre les trois sites.
+- La segmentation du réseau avec des VLAN.
+- Le routage dynamique avec OSPF.
+- L'accès à Internet via un routeur ISP.
+- La traduction d'adresses IP avec PAT (NAT Overload).
 
-## Environnement technique
+**Outil utilisé :** Cisco Packet Tracer.
 
-- **Logiciel :** Cisco Packet Tracer
-- **Équipements :** Routeurs et switches Cisco
-- **Protocoles :** OSPF
-- **Technologies :** VLAN, routage inter-VLAN, routage dynamique et route par défaut
+## 2. Topologie réseau
 
-## Travaux réalisés
+L'architecture est composée de trois sites reliés en chaîne (A, B et C), avec une sortie Internet via un routeur ISP.
 
-- Création d'une topologie réseau.
-- Configuration des VLAN.
-- Configuration des trunks entre les switches.
-- Mise en place du routage inter-VLAN.
-- Configuration du protocole de routage OSPF.
-- Configuration d'une route par défaut avec `default-information originate`.
-- Configuration des interfaces passives OSPF.
-- Vérification de la connectivité entre les différents réseaux.
+## 3. Plan d'adressage IP
 
-## Tests et vérifications
+| Équipement | Interface | Adresse IP | Destination |
+| R-ISP | G0/0 | 8.8.8.1/30 | SRV-INTERNET |
+| R-ISP | G0/1 | 203.0.113.2/30 | R-SITE-A |
+| R-SITE-A | G0/0 | 203.0.113.1/30 | R-ISP |
+| R-SITE-A | G0/1.10 | 192.168.10.1/24 | VLAN 10 |
+| R-SITE-A | G0/1.20 | 192.168.20.1/24 | VLAN 20 |
+| R-SITE-A | G0/2 | 10.0.12.1/30 | R-SITE-B |
+| R-SITE-B | G0/0 | 10.0.12.2/30 | R-SITE-A |
+| R-SITE-B | G0/1 | 10.0.23.1/30 | R-SITE-C |
+| R-SITE-B | G0/2.30 | 192.168.30.1/24 | VLAN 30 |
+| R-SITE-B | G0/2.40 | 192.168.40.1/24 | VLAN 40 |
+| R-SITE-C | G0/0 | 10.0.23.2/30 | R-SITE-B |
+| R-SITE-C | G0/1 | 192.168.100.1/24 | Serveur Web |
+
+## 4. Choix de conception
+
+### Routage dynamique – OSPF
+
+- Configuration d'OSPF Area 0 entre les sites A, B et C.
+- Le lien vers le routeur ISP n'est pas intégré dans OSPF.
+- Les réseaux des différents sites sont annoncés dans OSPF.
+
+### Route par défaut
+
+- Configuration d'une route statique par défaut sur R-SITE-A vers le routeur ISP.
+- Annonce de cette route aux autres routeurs OSPF avec `default-information originate`.
+
+### VLAN et segmentation réseau
+
+- VLAN 10 et VLAN 20 sur le site A.
+- VLAN 30 et VLAN 40 sur le site B.
+- Routage inter-VLAN pour permettre la communication entre les réseaux selon les règles configurées.
+
+### NAT – PAT Overload
+
+- Configuration du PAT sur R-SITE-A.
+- Les réseaux privés utilisent l'adresse publique 203.0.113.1 pour accéder à l'extérieur.
+
+## 5. Tests et vérifications
 
 Commandes Cisco utilisées :
 
 ```bash
 show ip interface brief
-show vlan brief
-show interfaces trunk
 show ip route
 show ip ospf neighbor
-show running-config
+show ip protocols
+show vlan brief
+show interfaces trunk
+show ip nat translations
+show ip nat statistics
 ```
 
-Des tests de connectivité sont réalisés avec la commande `ping`.
+Tests de connectivité :
+- Vérification de la communication entre les sites.
+- Vérification du routage entre les VLAN.
+- Vérification de la connectivité vers le serveur Web.
+- Vérification de la sortie Internet.
+- Vérification des traductions NAT/PAT.
 
-## Objectifs pédagogiques
+## 6. Compétences développées
 
-- Comprendre le fonctionnement d'une infrastructure réseau.
-- Maîtriser les bases de la configuration Cisco IOS.
-- Comprendre le routage dynamique avec OSPF.
-- Savoir segmenter un réseau avec les VLAN.
-- Développer mes compétences en administration réseaux.
+- Configuration de routeurs et switches Cisco.
+- Planification et adressage IPv4.
+- Création et configuration de VLAN.
+- Routage inter-VLAN.
+- Routage dynamique OSPF.
+- Configuration des routes statiques et par défaut.
+- NAT et PAT Overload.
+- Diagnostic et dépannage réseau.
+
+## 7. Auteur
 
 Projet personnel réalisé dans le cadre de mon apprentissage en administration systèmes et réseaux.
