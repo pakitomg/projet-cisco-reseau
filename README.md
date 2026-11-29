@@ -18,21 +18,43 @@ L'infrastructure permet :
 L'architecture est composée de trois sites reliés en chaîne (A, B et C), avec une sortie Internet via un routeur ISP.
 
 ## 3. Plan d'adressage IP
+L'infrastructure réseau utilise le plan d'adressage IPv4 suivant :
 
-| Équipement | Interface | Adresse IP | Destination |
-| R-ISP | G0/0 | 8.8.8.1/30 | SRV-INTERNET |
-| R-ISP | G0/1 | 203.0.113.2/30 | R-SITE-A |
-| R-SITE-A | G0/0 | 203.0.113.1/30 | R-ISP |
-| R-SITE-A | G0/1.10 | 192.168.10.1/24 | VLAN 10 |
-| R-SITE-A | G0/1.20 | 192.168.20.1/24 | VLAN 20 |
-| R-SITE-A | G0/2 | 10.0.12.1/30 | R-SITE-B |
-| R-SITE-B | G0/0 | 10.0.12.2/30 | R-SITE-A |
-| R-SITE-B | G0/1 | 10.0.23.1/30 | R-SITE-C |
-| R-SITE-B | G0/2.30 | 192.168.30.1/24 | VLAN 30 |
-| R-SITE-B | G0/2.40 | 192.168.40.1/24 | VLAN 40 |
-| R-SITE-C | G0/0 | 10.0.23.2/30 | R-SITE-B |
-| R-SITE-C | G0/1 | 192.168.100.1/24 | Serveur Web |
+Site A – R-SITE-A
 
+G0/0 : 203.0.113.1/30 (liaison vers le routeur ISP).
+
+G0/1.10 : 192.168.10.1/24 (passerelle du VLAN 10).
+
+G0/1.20 : 192.168.20.1/24 (passerelle du VLAN 20).
+
+G0/2 : 10.0.12.1/30 (liaison vers le site B).
+
+Site B – R-SITE-B
+
+G0/0 : 10.0.12.2/30 (liaison vers le site A).
+
+G0/1 : 10.0.23.1/30 (liaison vers le site C).
+
+G0/2.30 : 192.168.30.1/24 (passerelle du VLAN 30).
+
+G0/2.40 : 192.168.40.1/24 (passerelle du VLAN 40).
+
+Site C – R-SITE-C
+
+G0/0 : 10.0.23.2/30 (liaison vers le site B).
+
+G0/1 : 192.168.100.1/24 (passerelle du réseau serveur Web).
+
+Serveur Web : 192.168.100.10/24.
+
+Réseau ISP – R-ISP
+
+G0/0 : 8.8.8.1/30 (liaison vers le serveur Internet).
+
+G0/1 : 203.0.113.2/30 (liaison vers le site A).
+
+Serveur Internet : 8.8.8.2/30.
 ## 4. Choix de conception
 
 ### Routage dynamique – OSPF
