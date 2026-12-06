@@ -1,116 +1,66 @@
-# Projet Cisco – Infrastructure réseau multi-sites
+# Projet Cisco – Infrastructure réseau multisite
 
-## 1. Présentation du projet
+## Présentation du projet
 
-Ce projet consiste à concevoir et configurer une infrastructure réseau composée de trois sites (A, B et C), interconnectés à l'aide de routeurs Cisco.
+Ce projet consiste à concevoir, configurer et tester une infrastructure réseau multisite à l'aide de Cisco Packet Tracer.
 
-L'infrastructure permet :
-- La communication entre les trois sites.
-- La segmentation du réseau avec des VLAN.
-- Le routage dynamique avec OSPF.
-- L'accès à Internet via un routeur ISP.
-- La traduction d'adresses IP avec PAT (NAT Overload).
+L'objectif est de mettre en place une architecture permettant à plusieurs sites de communiquer entre eux tout en assurant la segmentation des réseaux et l'accès à Internet.
 
-**Outil utilisé :** Cisco Packet Tracer.
+## Architecture réseau
 
-## 2. Topologie réseau
+L'infrastructure comprend trois sites :
 
-L'architecture est composée de trois sites reliés en chaîne (A, B et C), avec une sortie Internet via un routeur ISP.
-[Topologie](topologie.png)
+- **Site A** : gestion des VLAN 10 et 20.
+- **Site B** : gestion des VLAN 30 et 40.
+- **Site C** : hébergement d'un serveur Web.
 
-## 3. Plan d'adressage IP
-L'infrastructure réseau utilise le plan d'adressage IPv4 suivant :
+Les trois sites communiquent grâce au routage dynamique OSPF.
 
-Site A – R-SITE-A
+## Technologies utilisées
 
-G0/0 : 203.0.113.1/30 (liaison vers le routeur ISP).
+- Cisco Packet Tracer
+- VLAN : segmentation du réseau
+- 802.1Q : configuration des trunks
+- Router-on-a-Stick : routage inter-VLAN
+- OSPF : routage dynamique
+- NAT/PAT : accès Internet
+- Routage statique : route par défaut
 
-G0/1.10 : 192.168.10.1/24 (passerelle du VLAN 10).
+## Fonctionnalités mises en place
 
-G0/1.20 : 192.168.20.1/24 (passerelle du VLAN 20).
+- Communication entre les différents VLAN.
+- Communication entre les trois sites.
+- Échange dynamique des routes avec OSPF.
+- Accès au serveur Web.
+- Accès à un serveur Internet simulé.
+- Traduction d'adresses avec NAT/PAT.
 
-G0/2 : 10.0.12.1/30 (liaison vers le site B).
+## Tests et validations
 
-Site B – R-SITE-B
+Les tests réalisés comprennent :
 
-G0/0 : 10.0.12.2/30 (liaison vers le site A).
-
-G0/1 : 10.0.23.1/30 (liaison vers le site C).
-
-G0/2.30 : 192.168.30.1/24 (passerelle du VLAN 30).
-
-G0/2.40 : 192.168.40.1/24 (passerelle du VLAN 40).
-
-Site C – R-SITE-C
-
-G0/0 : 10.0.23.2/30 (liaison vers le site B).
-
-G0/1 : 192.168.100.1/24 (passerelle du réseau serveur Web).
-
-Serveur Web : 192.168.100.10/24.
-
-Réseau ISP – R-ISP
-
-G0/0 : 8.8.8.1/30 (liaison vers le serveur Internet).
-
-G0/1 : 203.0.113.2/30 (liaison vers le site A).
-
-Serveur Internet : 8.8.8.2/30.
-## 4. Choix de conception
-
-### Routage dynamique – OSPF
-
-- Configuration d'OSPF Area 0 entre les sites A, B et C.
-- Le lien vers le routeur ISP n'est pas intégré dans OSPF.
-- Les réseaux des différents sites sont annoncés dans OSPF.
-
-### Route par défaut
-
-- Configuration d'une route statique par défaut sur R-SITE-A vers le routeur ISP.
-- Annonce de cette route aux autres routeurs OSPF avec `default-information originate`.
-
-### VLAN et segmentation réseau
-
-- VLAN 10 et VLAN 20 sur le site A.
-- VLAN 30 et VLAN 40 sur le site B.
-- Routage inter-VLAN pour permettre la communication entre les réseaux selon les règles configurées.
-
-### NAT – PAT Overload
-
-- Configuration du PAT sur R-SITE-A.
-- Les réseaux privés utilisent l'adresse publique 203.0.113.1 pour accéder à l'extérieur.
-
-## 5. Tests et vérifications
-
-Commandes Cisco utilisées :
-
-```bash
-show ip interface brief
-show ip route
-show ip ospf neighbor
-show ip protocols
-show vlan brief
-show interfaces trunk
-show ip nat translations
-show ip nat statistics
-```
-
-Tests de connectivité :
-- Vérification de la communication entre les sites.
-- Vérification du routage entre les VLAN.
-- Vérification de la connectivité vers le serveur Web.
-- Vérification de la sortie Internet.
+- Vérification des interfaces.
+- Vérification des VLAN et des trunks.
+- Vérification des voisins OSPF.
+- Vérification des tables de routage.
+- Tests de connectivité avec `ping`.
 - Vérification des traductions NAT/PAT.
 
-## 6. Compétences développées
+## Fichiers du projet
 
-- Configuration de routeurs et switches Cisco.
-- Planification et adressage IPv4.
-- Création et configuration de VLAN.
-- Routage inter-VLAN.
-- Routage dynamique OSPF.
-- Configuration des routes statiques et par défaut.
-- NAT et PAT Overload.
-- Diagnostic et dépannage réseau.
+- `topologie.png` : schéma de l'infrastructure.
+- `ANALYSE-TECHNIQUE.md` : analyse et justification des choix techniques.
+- Fichier `.pkt` : simulation Cisco Packet Tracer.
+- `configurations/` : configurations des équipements.
+- `captures/` : captures d'écran des tests.
 
-Projet personnel réalisé dans le cadre de mon apprentissage en administration systèmes et réseaux.
+## Améliorations possibles
+
+- Mise en place d'ACL pour contrôler les flux réseau.
+- Ajout de liens redondants.
+- Amélioration de la disponibilité du réseau.
+- Centralisation de la supervision et des journaux.
+
+## Conclusion
+
+Ce projet m'a permis de mettre en pratique la configuration d'une infrastructure réseau multisite, la segmentation VLAN, le routage dynamique OSPF et la mise en place du NAT/PAT, ainsi que les méthodes de vérification et de dépannage réseau.
