@@ -17,7 +17,6 @@ L'infrastructure comprend trois sites :
 Les trois sites communiquent grâce au routage dynamique OSPF.
 
 ## Technologies utilisées
-- ![Topologie réseau](topologie.png)
 - Cisco Packet Tracer
 - VLAN : segmentation du réseau
 - 802.1Q : configuration des trunks
@@ -60,6 +59,8 @@ Les tests réalisés comprennent :
 - Ajout de liens redondants.
 - Amélioration de la disponibilité du réseau.
 - Centralisation de la supervision et des journaux.
+## Topologie 
+![Topologie réseau](topologie.png)
 
 ## Conclusion
 
